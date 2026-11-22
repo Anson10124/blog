@@ -54,9 +54,10 @@ documentation of the format. So I spent the last two months taking it apart.
 This post is about how that went: the wrong turns, the thing that finally
 worked, how the decoder is put together, and how I checked it.
 
-I am not releasing the code or a working demo yet. Everything below is
-written so that you can follow the technique, not so that you can download
-Apple's data.
+**Update, 22 November 2026:** the decoder is now open source at
+[github.com/Anson10124/flyover-decoder](https://github.com/Anson10124/flyover-decoder).
+It contains no tiles and no way to download them; you supply your own. See
+[Reproducing it](#reproducing-it).
 
 <Callout label="Not Gaussian">
   You may have read that Maps now uses "Gaussian splats". What Apple's shaders
@@ -565,10 +566,16 @@ many wrong models there are.
 
 ## Reproducing it
 
-The code is not public yet. When it is, it will contain no tiles; you will
-need to supply your own. On your own tiles, the decoder is two calls:
+The decoder is at
+[github.com/Anson10124/flyover-decoder](https://github.com/Anson10124/flyover-decoder)
+under the MIT license: the Python reference decoders, the Rust port and its
+WebAssembly build. It contains no tiles; you need to supply your own. On your
+own tiles, the decoder is two calls:
 
 ```python
+import sys
+sys.path.insert(0, "python")
+
 from style98_decode import decode_tile
 from style98_mesh import decode_mesh
 
@@ -580,26 +587,24 @@ mesh = decode_mesh(data)    # positions, UVs, normals, per-corner indices, mater
 Anything outside the grammar it knows raises a named `UnsupportedBranch`
 instead of returning a guess.
 
-The checks quoted in this post are my regression scripts. They run against
-my own fixed set of inputs and refuse to start if any of those files has
-changed, so they will not run as they are on someone else's tiles:
+The Rust port gives the same output much faster, and the repository has a
+script that checks the two agree on your tiles:
 
-```powershell
-# Splat decoder: corpus accounting, damaged inputs, and header-placed renders
-python -B experiments/2026-11-08_general_decoder_check.py --render tmp/render
-
-# Huffman grammar: exact re-encoding of every selected stream
-python -B experiments/2026-10-06_native_huffman_bridge.py --summary-only
-
-# Mesh decoder
-python -B experiments/2026-11-09_trico_port_check.py
+```sh
+cargo build --release --manifest-path rust/Cargo.toml
+python scripts/compare.py path/to/your/tiles/
 ```
+
+The other checks quoted in this post are my regression scripts. They run
+against my own fixed set of inputs and Apple's reference output, and refuse
+to start if any of those files has changed, so they are not in the
+repository.
 
 ---
 
 <Callout label="Disclaimer">
   This is independent research on data and software I obtained lawfully and
-  ran on my own devices. It is not affiliated with or endorsed by Apple. When
-  the code is published, it will contain no Apple data, credentials or code,
-  and you will need to supply your own tiles.
+  ran on my own devices. It is not affiliated with or endorsed by Apple. The
+  published code contains no Apple data, credentials or code, and you need to
+  supply your own tiles.
 </Callout>
