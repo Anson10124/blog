@@ -6,6 +6,7 @@ import { FrameSplit } from "./FrameSplit";
 import { BitOrder } from "./BitOrder";
 import { EventPlane } from "./EventPlane";
 import { Footprint } from "./Footprint";
+import { FlyThrough } from "./FlyThrough";
 
 export const metadata = {
   title: "Apple Maps Flyover in a Browser",
@@ -15,6 +16,19 @@ export const metadata = {
 };
 
 export const IMG = "/posts/apple-maps-flyover-in-the-browser";
+
+<Demo
+  title="Manhattan"
+  caption="One minute over New York, from the Statue of Liberty up the Hudson to Central Park. Drawn by my own viewer from decoded tiles (textured mesh and splats), not by Apple Maps. Every tile in view, down to zoom 20, was loaded before each frame was drawn."
+>
+  <FlyThrough
+    webm={`${IMG}/manhattan.webm`}
+    webmType={`video/webm; codecs="av01.0.09M.10"`}
+    mp4={`${IMG}/manhattan.mp4`}
+    poster={`${IMG}/manhattan-poster.webp`}
+    label="A slow aerial flight over Manhattan: the Statue of Liberty and the Lower Manhattan skyline, up the Hudson past Hudson Yards and Midtown, ending above Central Park."
+  />
+</Demo>
 
 <Demo
   title="St James's Park, London"
