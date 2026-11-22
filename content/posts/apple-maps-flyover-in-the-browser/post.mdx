@@ -56,8 +56,10 @@ worked, how the decoder is put together, and how I checked it.
 
 **Update, 22 November 2026:** the decoder is now open source at
 [github.com/Anson10124/flyover-decoder](https://github.com/Anson10124/flyover-decoder).
-It contains no tiles and no way to download them; you supply your own. See
-[Reproducing it](#reproducing-it).
+It contains no tiles and no way to download them; you supply your own. You
+can also [try it in your browser](https://anson10124.github.io/flyover-decoder/):
+drop a tile on the page and it is decoded right there, without being
+uploaded. See [Reproducing it](#reproducing-it).
 
 <Callout label="Not Gaussian">
   You may have read that Maps now uses "Gaussian splats". What Apple's shaders
@@ -586,6 +588,11 @@ mesh = decode_mesh(data)    # positions, UVs, normals, per-corner indices, mater
 
 Anything outside the grammar it knows raises a named `UnsupportedBranch`
 instead of returning a guess.
+
+To just look at a tile, use the
+[in-browser decoder](https://anson10124.github.io/flyover-decoder/): it runs
+the Rust port compiled to WebAssembly and draws the mesh and the splats, with
+both footprints from [Rendering](#rendering) to switch between.
 
 The Rust port gives the same output much faster, and the repository has a
 script that checks the two agree on your tiles:
